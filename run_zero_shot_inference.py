@@ -1,28 +1,14 @@
 import os, shutil, cv2,datetime, torch, torchvision.transforms, json, torchvision, copy, time, open_clip, sys,PIL.Image
 import matplotlib.pyplot as plt
-os.chdir('/home/klimenko/seg_materials/')
+# os.chdir('/home/klimenko/seg_materials/')
 print(os.getcwd())
 import pandas as pd
 import numpy as np
 
 
-
-import argparse
-
-# Create the parser
-parser = argparse.ArgumentParser(description='Your script description here.')
-parser.add_argument('--cuda', type=int, help='CUDA device number')
-args = parser.parse_args()
-if args.cuda is not None:
-    print(f'CUDA device selected: {args.cuda}')
-else:
-    print('No CUDA device selected.')
-    
-    
-    
-device = "cuda:"+str(args.cuda)
+device = torch.device("cuda:0")
 #from seg_utils import process_image, show_anns_reg,convert_to_classes
-from groundingdino_utils_windows import GROUNDING_DINO_OUTPUT
+# from groundingdino_utils_windows import GROUNDING_DINO_OUTPUT
 import matplotlib.colors as mcolors
 from PIL import Image
 import time
@@ -109,7 +95,7 @@ net_decoder = ModelBuilder.build_decoder(arch='ppm_deepsup',fc_dim=2048,num_clas
 crit = torch.nn.NLLLoss(ignore_index=-1)
 segmentation_module = SegmentationModule(net_encoder, net_decoder, crit)
 segmentation_module.eval()
-device = torch.device("cuda:1")
+device = torch.device("cuda:0")
 segmentation_module.to(device)
 pil_to_tensor = torchvision.transforms.Compose([torchvision.transforms.ToTensor(),torchvision.transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])  ])
 
@@ -394,9 +380,11 @@ label_df_DINO = pd.DataFrame(data_DINO[1:], columns=data_DINO[0])
 # DIR = '/home/klimenko/seg_materials/MAPS/images/ams/AMS_RGB/'
 # DIR_ACTUAL = '/home/klimenko/seg_materials/MAPS/images/ams/AMS_RGB/'
 # OUT_DIR = '/home/klimenko/seg_materials/MAPS/images/ams/OUTPUTS/'
-DIR = '/home/klimenko/seg_materials/FINAL_DATASETS/AMSTERDAM/RGB/'
+DIR = "/home/peter/urban-m4/Zero-shot-Facade-Material-Segmentation/test_workflow/input/"
 DIR_ACTUAL = DIR
-OUT_DIR = '/home/klimenko/seg_materials/FINAL_DATASETS/AMSTERDAM/NEW_OUTPUTS5/'
+OUT_DIR = (
+    "/home/peter/urban-m4/Zero-shot-Facade-Material-Segmentation/test_workflow/output/"
+)
 
 
 
